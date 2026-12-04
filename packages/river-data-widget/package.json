@@ -1,13 +1,19 @@
 {
 	"name": "river-data-widget",
-	"version": "0.0.0",
-	"description": "A starter for creating a TypeScript package.",
+	"version": "1.2.2",
+	"description": "A web widget to display river flow and other data.",
+	"keywords": [
+		"flow",
+		"level",
+		"river",
+		"widget"
+	],
 	"homepage": "https://github.com/author/library#readme",
 	"bugs": {
 		"url": "https://github.com/author/library/issues"
 	},
 	"license": "MIT",
-	"author": "Author Name <author.name@mail.com>",
+	"author": "pbuk <https://github.com/pb-uk>",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/author/library.git"
