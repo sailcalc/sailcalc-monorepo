@@ -9,19 +9,19 @@ import { loadWidget } from './widget/render';
 export { version } from '.';
 
 const autoload = async () => {
-  for (const el of document.querySelectorAll('[data-river-data-widget]')) {
-    try {
-      loadWidget(<HTMLElement>el);
-    } catch (error) {
-      console.error(error, { error });
-    }
-  }
+	for (const el of document.querySelectorAll('[data-river-data-widget]')) {
+		try {
+			loadWidget(<HTMLElement>el);
+		} catch (error) {
+			console.error(error, { error });
+		}
+	}
 };
 
 if (document.readyState === 'loading') {
-  // Loading hasn't finished yet.
-  document.addEventListener('DOMContentLoaded', autoload);
+	// Loading hasn't finished yet.
+	document.addEventListener('DOMContentLoaded', autoload);
 } else {
-  // `DOMContentLoaded` has already fired.
-  autoload();
+	// `DOMContentLoaded` has already fired.
+	autoload();
 }

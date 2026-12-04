@@ -2,27 +2,22 @@
 const baseUrl = 'http://environment.data.gov.uk/flood-monitoring';
 
 export interface ApiResponse<T> {
-  data: {
-    items: T;
-  };
-  response: Response;
+	data: {
+		items: T;
+	};
+	response: Response;
 }
 
 export interface ApiParameters {
-  since?: string; // Time from.
-  _sorted?: ''; // Flag for sorting.
+	since?: string; // Time from.
+	_sorted?: ''; // Flag for sorting.
 }
 
-export const apiFetch = async (
-  path: string,
-  query = {}
-): Promise<ApiResponse<unknown>> => {
-  const queryString = new URLSearchParams(query).toString();
-  const uri = queryString
-    ? `${baseUrl}${path}?${queryString}`
-    : `${baseUrl}${path}`;
-  const response = await fetch(uri);
-  return { data: await response.json(), response };
+export const apiFetch = async (path: string, query = {}): Promise<ApiResponse<unknown>> => {
+	const queryString = new URLSearchParams(query).toString();
+	const uri = queryString ? `${baseUrl}${path}?${queryString}` : `${baseUrl}${path}`;
+	const response = await fetch(uri);
+	return { data: await response.json(), response };
 };
 
 /**
@@ -32,7 +27,7 @@ export const apiFetch = async (
  * @returns A string in the EA API query parameter format.
  */
 export const toTimeParameter = (date: Date): string => {
-  return date.toISOString().substring(0, 19) + 'Z';
+	return date.toISOString().substring(0, 19) + 'Z';
 };
 
 /*

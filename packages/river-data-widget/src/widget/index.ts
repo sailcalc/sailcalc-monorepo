@@ -1,4 +1,4 @@
 export interface WidgetOptions {
-  flowSectors?: number[];
-  flowSectorBackgrounds?: string[];
+	flowSectors?: number[];
+	flowSectorBackgrounds?: string[];
 }

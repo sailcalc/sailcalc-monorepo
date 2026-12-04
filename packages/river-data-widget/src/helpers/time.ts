@@ -11,20 +11,20 @@ export const DAY_MS = 86400000;
  * @returns The reqested date.
  */
 export const startOfDay = (
-  date: Date | null = null,
-  offset = 0,
-  timeZone: boolean | number = false
+	date: Date | null = null,
+	offset = 0,
+	timeZone: boolean | number = false,
 ): Date => {
-  if (timeZone === false) {
-    // Use UTC.
-    const base = date === null ? Date.now() : date.valueOf();
-    return new Date(Math.floor(base / DAY_MS + offset) * DAY_MS);
-  }
+	if (timeZone === false) {
+		// Use UTC.
+		const base = date === null ? Date.now() : date.valueOf();
+		return new Date(Math.floor(base / DAY_MS + offset) * DAY_MS);
+	}
 
-  const now = new Date();
-  const tz = timeZone === true ? now.getTimezoneOffset() : timeZone;
-  const local = now.valueOf() + tz * MINUTE_MS;
-  return new Date(Math.floor(local / DAY_MS + offset) * DAY_MS);
+	const now = new Date();
+	const tz = timeZone === true ? now.getTimezoneOffset() : timeZone;
+	const local = now.valueOf() + tz * MINUTE_MS;
+	return new Date(Math.floor(local / DAY_MS + offset) * DAY_MS);
 };
 
 /**
@@ -46,24 +46,24 @@ export const startOfDay = (
  */
 
 export const dateFormatter = new Intl.DateTimeFormat('en-GB', {
-  weekday: 'long',
-  day: 'numeric',
-  month: 'long',
-  // year: 'numeric',
+	weekday: 'long',
+	day: 'numeric',
+	month: 'long',
+	// year: 'numeric',
 });
 
 export const timeFormatter = new Intl.DateTimeFormat('en-GB', {
-  hour: '2-digit',
-  minute: '2-digit',
-  hour12: false,
-  timeZoneName: 'short',
+	hour: '2-digit',
+	minute: '2-digit',
+	hour12: false,
+	timeZoneName: 'short',
 });
 
 export const dddFormatter = new Intl.DateTimeFormat('en-GB', {
-  weekday: 'short',
+	weekday: 'short',
 });
 
 export const dMmmFormatter = new Intl.DateTimeFormat('en-GB', {
-  day: 'numeric',
-  month: 'short',
+	day: 'numeric',
+	month: 'short',
 });
