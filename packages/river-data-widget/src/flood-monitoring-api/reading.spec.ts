@@ -1,7 +1,7 @@
-import { expect } from 'chai';
+import { describe, it, expect } from 'vite-plus/test';
 
-import { mergeReadings, parseReadings } from './reading';
-import type { Reading, ReadingDTO } from './reading';
+import { mergeReadings, parseReadings } from './reading.js';
+import type { Reading, ReadingDTO } from './reading.js';
 
 describe('Flood monitoring API readings', function () {
 	describe('parseReadings', function () {

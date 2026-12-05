@@ -1,6 +1,6 @@
-import { createSvgElement } from '../helpers/dom';
+import { createSvgElement } from '../helpers/dom.js';
 
-import type { WidgetOptions } from './index';
+import type { WidgetOptions } from './index.js';
 
 const flowGaugeDefaults = {
 	flowSectors: [0, 50, 150, 200],

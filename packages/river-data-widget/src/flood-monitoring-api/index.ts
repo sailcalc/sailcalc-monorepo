@@ -1,1 +1,1 @@
-export { getMeasureReadings } from './reading';
+export { getMeasureReadings } from './reading.js';

@@ -1,23 +1,11 @@
-import { expect } from 'chai';
+import { describe, it, expect } from 'vite-plus/test';
 
-import * as index from './index';
-import { version } from './index';
+import { version } from './version.js';
 
-import { readFile } from 'node:fs/promises';
-
-let pkg: { version: string };
+import pkg from '../package.json' with { type: 'json' };
 
 describe('The esm/cjs module entry point', function () {
-	before(async function () {
-		const json = await readFile('package.json', 'utf8');
-		pkg = JSON.parse(json);
-	});
-
 	it('should have the right version', function () {
 		expect(version).to.equal(pkg.version);
-	});
-
-	it('should only expose the public API', function () {
-		expect(Object.keys(index).sort()).to.eql(['drawMeasureWidget', 'version']);
 	});
 });

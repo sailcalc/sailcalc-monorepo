@@ -1,21 +1,15 @@
-/**
- * RiverDataWidget https://github.com/pb-uk/river-data-widget.
- *
- * @copyright Copyright (C) 2022 pbuk https://github.com/pb-uk.
- * @license AGPL-3.0-or-later see LICENSE.md.
- */
-import { loadWidget } from './widget/render';
-
-export { version } from '.';
+import { loadWidget } from './widget/render.js';
 
 const autoload = async () => {
+	const promises: Promise<any>[] = [];
 	for (const el of document.querySelectorAll('[data-river-data-widget]')) {
 		try {
-			loadWidget(<HTMLElement>el);
+			promises.push(loadWidget(<HTMLElement>el));
 		} catch (error) {
 			console.error(error, { error });
 		}
 	}
+	return Promise.allSettled(promises);
 };
 
 if (document.readyState === 'loading') {
@@ -23,5 +17,5 @@ if (document.readyState === 'loading') {
 	document.addEventListener('DOMContentLoaded', autoload);
 } else {
 	// `DOMContentLoaded` has already fired.
-	autoload();
+	void autoload();
 }

@@ -1,4 +1,4 @@
-import { FloodMonitoringApiError } from './error';
+import { FloodMonitoringApiError } from './error.js';
 
 export { parseMeasureId };
 

@@ -1,7 +1,8 @@
-import { expect } from 'chai';
+import { describe, it, expect } from 'vite-plus/test';
+
 import { JSDOM } from 'jsdom';
 
-import { createElement, createSvgElement, setAttributes } from './dom';
+import { createElement, createSvgElement, setAttributes } from './dom.js';
 
 const dom = new JSDOM();
 dom.reconfigure({ url: 'https://localhost/' });

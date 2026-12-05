@@ -5,7 +5,10 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>RiverDataWidget Demo</title>
 
-		<script defer src="../index.min.js"></script>
+		<script
+			type="module"
+			src="https://cdn.jsdelivr.net/npm/river-data-widget@2/dist/autoload.mjs"
+		></script>
 
 		<style>
 			.demo {
@@ -17,7 +20,7 @@
 	<body>
 		<h1>RiverDataWidget Demo</h1>
 
-		<h3>Flow at Kingston</h3>
+		<h3>Flow at Kingstons</h3>
 		<div
 			class="demo demo1"
 			data-river-data-widget="measure:3400TH-flow--i-15_min-m3_s"
@@ -27,7 +30,7 @@
 		<h3>Level at Kingston</h3>
 		<div
 			class="demo demo2"
-			data-river-data-widget="measure:flood/3400TH-level-stage-i-15_min-mAOD"
+			data-river-data-widget="measure:flood/3400TH-level-stage-i-15_min-mASD"
 			data-river-data-widget-min-value="3"
 			data-river-data-widget-max-value="6"
 		></div>

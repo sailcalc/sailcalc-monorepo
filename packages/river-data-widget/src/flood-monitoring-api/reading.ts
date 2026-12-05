@@ -1,8 +1,8 @@
-import { apiFetch, toTimeParameter } from './api';
-import { useStore } from './store';
-import { MINUTE_MS, startOfDay } from '../helpers/time';
+import { apiFetch, toTimeParameter } from './api.js';
+import { useStore } from './store.js';
+import { MINUTE_MS, startOfDay } from '../helpers/time.js';
 
-import type { ApiParameters, ApiResponse } from './api';
+import type { ApiParameters, ApiResponse } from './api.js';
 
 // Throttle requests to five minutes.
 const THROTTLE_MS = 5 * MINUTE_MS;

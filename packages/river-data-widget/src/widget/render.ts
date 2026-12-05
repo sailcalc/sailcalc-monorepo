@@ -1,12 +1,12 @@
-import { RiverDataWidgetError } from '../error';
-import { round3 } from '../helpers/format';
-import { parseMeasureId, translateMeasureProperties } from '../flood-monitoring-api/measure';
-import { Chart } from './chart';
-import { getMeasureReadings as getFloodMeasureReadings } from '../flood-monitoring-api';
-import { startOfDay } from '../helpers/time';
+import { RiverDataWidgetError } from '../error.js';
+import { round3 } from '../helpers/format.js';
+import { parseMeasureId, translateMeasureProperties } from '../flood-monitoring-api/measure.js';
+import { Chart } from './chart.js';
+import { getMeasureReadings as getFloodMeasureReadings } from '../flood-monitoring-api/index.js';
+import { startOfDay } from '../helpers/time.js';
 
-import type { ChartSeries } from './chart';
-import type { Reading } from '../flood-monitoring-api/reading';
+import type { ChartSeries } from './chart.js';
+import type { Reading } from '../flood-monitoring-api/reading.js';
 
 export const drawMeasureWidget = async (
 	parentEl: HTMLElement,
@@ -83,8 +83,7 @@ export const loadWidget = (el: HTMLElement | string) => {
 
 	switch (type) {
 		case 'measure':
-			drawMeasureWidget(targetEl, id, options);
-			break;
+			return drawMeasureWidget(targetEl, id, options);
 		default:
 			throw new RiverDataWidgetError('Unknown widget definition', { type, id });
 	}
