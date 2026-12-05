@@ -7,7 +7,11 @@ const flowGaugeDefaults = {
 	flowSectorBackgrounds: ['#dfb', '#fdb', '#fcc'],
 };
 
-export const drawFlowGauge = (el: HTMLElement, value: number, options: WidgetOptions) => {
+export const drawFlowGauge = (
+	el: HTMLElement,
+	value: number,
+	options: WidgetOptions,
+) => {
 	const { flowSectors, flowSectorBackgrounds } = {
 		...flowGaugeDefaults,
 		...options,
@@ -69,6 +73,7 @@ export const drawFlowGauge = (el: HTMLElement, value: number, options: WidgetOpt
 			textAnchor: 'middle',
 		},
 	);
-	valueEl.textContent = value < 100 ? value.toPrecision(2) : Math.round(value).toString();
+	valueEl.textContent =
+		value < 100 ? value.toPrecision(2) : Math.round(value).toString();
 	svgEl.append(valueEl);
 };

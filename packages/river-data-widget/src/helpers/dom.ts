@@ -2,14 +2,20 @@ export { createElement, createSvgElement, setAttributes, setStyles };
 
 type AttributeList = Record<string, string | number>;
 
-const setAttributes = <T extends HTMLElement | SVGElement>(el: T, attributes: AttributeList): T => {
+const setAttributes = <T extends HTMLElement | SVGElement>(
+	el: T,
+	attributes: AttributeList,
+): T => {
 	for (const [key, value] of Object.entries(attributes)) {
 		el.setAttribute(key, `${value}`);
 	}
 	return el;
 };
 
-const setStyles = <T extends HTMLElement | SVGElement>(el: T, styles: AttributeList): T => {
+const setStyles = <T extends HTMLElement | SVGElement>(
+	el: T,
+	styles: AttributeList,
+): T => {
 	for (const [key, value] of Object.entries(styles)) {
 		// Workaround (el.style.setProperty uses kebab-case keys).
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any

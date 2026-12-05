@@ -13,9 +13,14 @@ export interface ApiParameters {
 	_sorted?: ''; // Flag for sorting.
 }
 
-export const apiFetch = async (path: string, query = {}): Promise<ApiResponse<unknown>> => {
+export const apiFetch = async (
+	path: string,
+	query = {},
+): Promise<ApiResponse<unknown>> => {
 	const queryString = new URLSearchParams(query).toString();
-	const uri = queryString ? `${baseUrl}${path}?${queryString}` : `${baseUrl}${path}`;
+	const uri = queryString
+		? `${baseUrl}${path}?${queryString}`
+		: `${baseUrl}${path}`;
 	const response = await fetch(uri);
 	return { data: await response.json(), response };
 };

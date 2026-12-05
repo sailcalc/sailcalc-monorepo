@@ -9,8 +9,11 @@ const parseMeasureId = (measureId: string) => {
 	if (matches === null) {
 		throw new FloodMonitoringApiError('Cannot parse measure id', { measureId });
 	}
-	const [unit, interval, type, qualifier, parameter, stationId] = matches.reverse();
-	const qualifiedParameter = qualifier.length ? `${parameter}-${qualifier}` : parameter;
+	const [unit, interval, type, qualifier, parameter, stationId] =
+		matches.reverse();
+	const qualifiedParameter = qualifier.length
+		? `${parameter}-${qualifier}`
+		: parameter;
 	return {
 		stationId,
 		parameter,

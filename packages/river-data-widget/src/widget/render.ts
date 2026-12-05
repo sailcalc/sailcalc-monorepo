@@ -1,6 +1,9 @@
 import { RiverDataWidgetError } from '../error.js';
 import { round3 } from '../helpers/format.js';
-import { parseMeasureId, translateMeasureProperties } from '../flood-monitoring-api/measure.js';
+import {
+	parseMeasureId,
+	translateMeasureProperties,
+} from '../flood-monitoring-api/measure.js';
 import { Chart } from './chart.js';
 import { getMeasureReadings as getFloodMeasureReadings } from '../flood-monitoring-api/index.js';
 import { startOfDay } from '../helpers/time.js';
@@ -53,7 +56,8 @@ export const drawMeasureWidget = async (
 	}
 
 	const minTime = startOfDay(new Date(data[0][0] * 1000)).valueOf() / 1000;
-	const maxTime = startOfDay(new Date(data[data.length - 1][0] * 1000), 1).valueOf() / 1000;
+	const maxTime =
+		startOfDay(new Date(data[data.length - 1][0] * 1000), 1).valueOf() / 1000;
 	const chartOptions = {
 		minTime,
 		maxTime,
@@ -70,7 +74,8 @@ export const drawMeasureWidget = async (
 export const loadWidget = (el: HTMLElement | string) => {
 	// Get the target element from a query selector if necessary and check it
 	// exists.
-	const targetEl = typeof el === 'string' ? <HTMLElement>document.querySelector(el) : el;
+	const targetEl =
+		typeof el === 'string' ? <HTMLElement>document.querySelector(el) : el;
 	if (targetEl === null) {
 		throw new Error('Target element not found');
 	}

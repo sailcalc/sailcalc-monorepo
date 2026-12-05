@@ -47,6 +47,9 @@ interface StoredReadings {
 /**
  * Fetch the readings for a measure.
  *
+ * Note that if the measure does not exist the API simply returns an empty
+ * `items` array.
+ *
  * @param id The EA measure id.
  * @returns A promise for an array of readings for the measure.
  */
@@ -60,7 +63,9 @@ const fetchMeasureReadings = async (
 		params.since = toTimeParameter(options.since);
 	}
 	// Get the response, casting the items to ReadingDTOs.
-	const response = <ApiResponse<ReadingDTO[]>>await apiFetch(`/id/measures/${id}/readings`, params);
+	const response = <ApiResponse<ReadingDTO[]>>(
+		await apiFetch(`/id/measures/${id}/readings`, params)
+	);
 	return [parseReadings(response.data.items)[id] || [], response];
 };
 
@@ -104,7 +109,10 @@ export const getMeasureReadings = async (
 	// If we have data early enough apply throttle.
 	const lastStored = data.length ? data[data.length - 1][0] : 0;
 	const requestedSince = (options.since && options.since.valueOf() / 1000) || 0;
-	if (storedSince <= requestedSince && Date.now() < lastCheck * 1000 + THROTTLE_MS) {
+	if (
+		storedSince <= requestedSince
+		&& Date.now() < lastCheck * 1000 + THROTTLE_MS
+	) {
 		// Throttled.
 		return filterSince(data, requestedSince);
 	}
@@ -131,7 +139,9 @@ export const mergeReadings = (first: Reading[], second: Reading[]): void => {
 	first.splice(firstPos + 1, Infinity, ...second);
 };
 
-export const parseReadings = (items: ReadingDTO[]): Record<string, Reading[]> => {
+export const parseReadings = (
+	items: ReadingDTO[],
+): Record<string, Reading[]> => {
 	const ranges: Record<string, Reading[]> = {};
 	for (const { measure, dateTime, value } of items) {
 		if (ranges[measure] == null) {

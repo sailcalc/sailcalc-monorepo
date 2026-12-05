@@ -7,6 +7,23 @@ export default defineConfig({
 		singleQuote: true,
 		endOfLine: 'lf',
 		experimentalOperatorPosition: 'start',
+		printWidth: 80,
+		proseWrap: 'always',
+		overrides: [
+			{
+				files: ['**/**.astro', '**/**.svelte'],
+				options: {
+					printWidth: 100,
+				},
+			},
+			{
+				files: ['**/*.mdx'],
+				options: {
+					// Wrapping in mdx files can cause problems.
+					// proseWrap: 'preserve'
+				},
+			},
+		],
 	},
 	lint: {
 		jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],

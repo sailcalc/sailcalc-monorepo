@@ -36,7 +36,9 @@
 
 _First release._
 
-[2.0.0]: https://github.com/sailcalc/sailcalc-monorepo/tree/river-data-widget-2.0.0 'Release 2.0.0'
+[2.0.0]:
+	https://github.com/sailcalc/sailcalc-monorepo/tree/river-data-widget-2.0.0
+	'Release 2.0.0'
 [1.2.1]: https://github.com/pb-uk/river-data-widget/tree/v1.2.1 'Release 1.2.1'
 [1.2.0]: https://github.com/pb-uk/river-data-widget/tree/v1.2.0 'Release 1.2.0'
 [1.0.1]: https://github.com/pb-uk/river-data-widget/tree/v1.0.1 'Release 1.0.1'

@@ -50,7 +50,8 @@ export class Chart {
 	protected labelBg = 'rgba(255,255,255,0.5)';
 	protected labelBgWidth = '0.5em';
 
-	protected attribution = 'Uses Environment Agency data from the real-time API (Beta)';
+	protected attribution =
+		'Uses Environment Agency data from the real-time API (Beta)';
 
 	// CSS settings.
 	// Just readable at 320x180.
@@ -64,7 +65,11 @@ export class Chart {
 		'max-width': '150vh',
 	};
 
-	constructor(el: HTMLElement, series: ChartSeries[], options: ChartOptions = {}) {
+	constructor(
+		el: HTMLElement,
+		series: ChartSeries[],
+		options: ChartOptions = {},
+	) {
 		this.series = series;
 		this.options = options;
 		const viewBox = `0 0 ${this.width} ${this.height}`;
@@ -81,7 +86,8 @@ export class Chart {
 	}
 
 	getHorizontalGridlines(): SVGElement[] {
-		const { minTime, maxTime, timeScale, minValue, maxValue, valueScale } = this.getLimits();
+		const { minTime, maxTime, timeScale, minValue, maxValue, valueScale } =
+			this.getLimits();
 		const xOffset = this.strokeWidth / 2;
 		const yOffset = this.plotHeight;
 		const x1 = xOffset;
@@ -100,7 +106,9 @@ export class Chart {
 		while (current < maxValue) {
 			const y1 = yOffset - (current - minValue) * valueScale;
 			lines.append(createSvgElement('line', { x1, y1, x2, y2: y1 }));
-			labels.append(createSvgElement('text', { x: x1 + 4, y: y1 + 4 }, {}, `${current}`));
+			labels.append(
+				createSvgElement('text', { x: x1 + 4, y: y1 + 4 }, {}, `${current}`),
+			);
 			++i;
 			current = (base + i * interval) / factor;
 		}
@@ -173,8 +181,11 @@ export class Chart {
 
 		this.limits = {
 			...limits,
-			valueScale: (this.plotHeight - this.strokeWidth) / (limits.maxValue - limits.minValue),
-			timeScale: (this.width - this.strokeWidth) / (limits.maxTime - limits.minTime),
+			valueScale:
+				(this.plotHeight - this.strokeWidth)
+				/ (limits.maxValue - limits.minValue),
+			timeScale:
+				(this.width - this.strokeWidth) / (limits.maxTime - limits.minTime),
 		};
 
 		// Time axis.
@@ -182,7 +193,8 @@ export class Chart {
 		this.el.append(timeLines);
 
 		// Value axis.
-		const [valueLines, valueLabels, timeAxisLine] = this.getHorizontalGridlines();
+		const [valueLines, valueLabels, timeAxisLine] =
+			this.getHorizontalGridlines();
 		this.el.append(valueLines);
 		this.el.append(timeAxisLine);
 
@@ -233,7 +245,11 @@ export class Chart {
 			// Value label.
 			...this.createLargeLabel(x, y, `${v} ${unit}`),
 			// Time label.
-			...this.createLabel(x, y, `${timeFormatter.format(new Date(time * 1000))}`),
+			...this.createLabel(
+				x,
+				y,
+				`${timeFormatter.format(new Date(time * 1000))}`,
+			),
 		);
 	}
 
@@ -287,7 +303,12 @@ export class Chart {
 		];
 	}
 
-	protected createLargeLabel(x: number, y: number, text: string, anchor = 'end') {
+	protected createLargeLabel(
+		x: number,
+		y: number,
+		text: string,
+		anchor = 'end',
+	) {
 		return [
 			// Background for value label.
 			createSvgElement(
