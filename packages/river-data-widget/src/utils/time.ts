@@ -1,6 +1,6 @@
-export const MINUTE_MS = 60000;
+export const MINUTE_MS = 60000 as const;
 // const HOUR_MS = 3600000;
-export const DAY_MS = 86400000;
+export const DAY_MS = 86400000 as const;
 
 /**
  * Get the Date at the start of a day in UTC or local time.

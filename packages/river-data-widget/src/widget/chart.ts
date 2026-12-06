@@ -1,7 +1,7 @@
-import { createSvgElement } from '../helpers/dom.js';
-import { timeFormatter, dddFormatter, dMmmFormatter } from '../helpers/time.js';
+import { createSvgElement } from '../utils/dom.js';
+import { timeFormatter, dddFormatter, dMmmFormatter } from '../utils/time.js';
 import { FloodMonitoringApiError } from '../flood-monitoring-api/error.js';
-import { FONT_STACK } from '../helpers/format.js';
+import { FONT_STACK } from '../utils/format.js';
 
 export interface ChartOptions {
 	minTime?: number;

@@ -1,15 +1,14 @@
 import { RiverDataWidgetError } from '../error.js';
-import { round3 } from '../helpers/format.js';
+import { round3 } from '../utils/format.js';
 import {
 	parseMeasureId,
 	translateMeasureProperties,
 } from '../flood-monitoring-api/measure.js';
 import { Chart } from './chart.js';
-import { getMeasureReadings as getFloodMeasureReadings } from '../flood-monitoring-api/index.js';
-import { startOfDay } from '../helpers/time.js';
+import { fetchMeasureReadings } from '../data/index.js';
+import { startOfDay } from '../utils/time.js';
 
 import type { ChartSeries } from './chart.js';
-import type { Reading } from '../flood-monitoring-api/reading.js';
 
 export const drawMeasureWidget = async (
 	parentEl: HTMLElement,
@@ -18,16 +17,7 @@ export const drawMeasureWidget = async (
 ) => {
 	// Get readings for the last 7 days in local time.
 	const since = startOfDay(null, -7, true);
-	let data: Reading[] = [];
-
-	// Get the right API.
-	const parts = measureId.split('/');
-	const id = parts.pop() ?? '';
-	const api = parts.length === 0 ? 'flood' : parts[0];
-	switch (api) {
-		case 'flood':
-			data = await getFloodMeasureReadings(id, { since });
-	}
+	const data = await fetchMeasureReadings(measureId, { since });
 
 	// Clear the GUI deck.
 	parentEl.replaceChildren();

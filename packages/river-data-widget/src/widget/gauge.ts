@@ -1,4 +1,4 @@
-import { createSvgElement } from '../helpers/dom.js';
+import { createSvgElement } from '../utils/dom.js';
 
 import type { WidgetOptions } from './index.js';
 
