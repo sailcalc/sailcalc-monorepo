@@ -1,3 +1,3 @@
-export function fn() {
-	return 'Hello, Vite+!';
-}
+export { drawMeasureWidget } from './widget/render.js';
+
+export { version } from './version.js';

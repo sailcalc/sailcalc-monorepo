@@ -1,23 +1,26 @@
-# vite-plus-starter
+# river-data-widget
 
-A starter for creating a Vite Plus project.
+A web widget to display river flow and other data.
 
-## Development
+## Quick start
 
-- Install dependencies:
+Import from CDN:
 
-```bash
-vp install
+```html
+<script
+	src="https://cdn.jsdelivr.net/npm/river-data-widget@2.0.0/dist/autoload.mjs"
+	integrity="sha384-cermYgaMJQQDtCP+90Ps6Nv4pPJxrhT2rl4WhK7Q4nRQ5G+FGmBRRJNAEcJZACJX"
+	crossorigin="anonymous"
+></script>
 ```
 
-- Run the unit tests:
+Create an element with a `data-river-data-widget` attribute:
 
-```bash
-vp test
-```
-
-- Build the library:
-
-```bash
-vp pack
+```html
+<h3>Flow at Kingston</h3>
+<div
+	style="max-width: 480px; margin: 1em 0;"
+	data-river-data-widget="measure/3400TH-flow--i-15_min-m3_s"
+	data-river-data-widget-min-value="0"
+></div>
 ```
