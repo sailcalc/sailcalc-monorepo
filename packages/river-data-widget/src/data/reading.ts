@@ -1,6 +1,8 @@
 // import { fetchMeasureReadings } from '../flood-monitoring-api/index.js';
 
 import { fetchMeasureReadings as fetchFloodMonitoringReadings } from '../flood-monitoring-api/index.js';
+import { parseApiId } from './apis.js';
+
 import { RiverDataWidgetError } from '../error.js';
 import { startOfDay, MINUTE_MS } from '../utils/time.js';
 import { useStore } from './store.js';
@@ -67,9 +69,8 @@ export async function fetchMeasureReadings(
 	};
 
 	// Use the correct API to fetch the data.
-	const parts = measureId.split('/');
-	const id = parts.pop() ?? '';
-	const api = parts[0] ?? 'fm';
+	const { api, id } = parseApiId(measureId);
+
 	let newData: Reading[] = [];
 	switch (api) {
 		case 'fm': {

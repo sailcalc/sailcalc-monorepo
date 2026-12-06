@@ -17,9 +17,7 @@ const setStyles = <T extends HTMLElement | SVGElement>(
 	styles: AttributeList,
 ): T => {
 	for (const [key, value] of Object.entries(styles)) {
-		// Workaround (el.style.setProperty uses kebab-case keys).
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
-		(<any>el.style)[key] = value;
+		el.style.setProperty(key, `${value}`);
 	}
 	return el;
 };

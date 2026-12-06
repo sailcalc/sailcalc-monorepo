@@ -1,5 +1,5 @@
 export const FONT_STACK =
-	'-apple-system,BlinkMacSystemFont,"Segoe UI","Roboto","Helvetica Neue",Arial,sans-serif';
+	'system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' as const;
 
 export const round3 = (value: number) =>
 	value < 100 ? value.toPrecision(3) : Math.round(value).toString();

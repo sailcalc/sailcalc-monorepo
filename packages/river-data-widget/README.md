@@ -9,7 +9,7 @@ Import from CDN:
 ```html
 <script
 	src="https://cdn.jsdelivr.net/npm/river-data-widget@2.0.0/dist/autoload.mjs"
-	integrity="sha384-F7N6+TO3Z9x7AYBgLf9+gQlUx7Fbs91jqmW/MNCCNKIqDiAmPPCp3wkQxfz9v1Kv"
+	integrity="sha384-cermYgaMJQQDtCP+90Ps6Nv4pPJxrhT2rl4WhK7Q4nRQ5G+FGmBRRJNAEcJZACJX"
 	crossorigin="anonymous"
 ></script>
 ```

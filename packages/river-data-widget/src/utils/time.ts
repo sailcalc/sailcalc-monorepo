@@ -67,3 +67,8 @@ export const dMmmFormatter = new Intl.DateTimeFormat('en-GB', {
 	day: 'numeric',
 	month: 'short',
 });
+
+export const fullDateTimeFormatter = new Intl.DateTimeFormat(undefined, {
+	dateStyle: 'full',
+	timeStyle: 'long',
+});

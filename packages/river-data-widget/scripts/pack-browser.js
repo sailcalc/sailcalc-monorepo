@@ -22,11 +22,7 @@ if (version !== pkg.version) {
 	);
 }
 
-const readme = fs
-	.readFileSync('./README.md', { encoding: 'utf8' })
-	.split('')
-	.join('')
-	.split('');
+const readme = fs.readFileSync('./README.md', { encoding: 'utf8' });
 let pos = readme.indexOf(`@${version}/dist/autoload.mjs"`);
 
 if (pos < 0) {

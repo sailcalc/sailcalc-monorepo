@@ -1,23 +1,29 @@
 import { RiverDataWidgetError } from '../error.js';
-import { round3 } from '../utils/format.js';
 import {
 	parseMeasureId,
 	translateMeasureProperties,
 } from '../flood-monitoring-api/measure.js';
 import { Chart } from './chart.js';
-import { fetchMeasureReadings } from '../data/index.js';
-import { startOfDay } from '../utils/time.js';
+import { fetchMeasure, fetchMeasureReadings } from '../data/index.js';
+import { startOfDay, fullDateTimeFormatter } from '../utils/time.js';
+import { createElement } from '../utils/dom.js';
+import { FONT_STACK, round3 } from '../utils/format.js';
 
 import type { ChartSeries } from './chart.js';
 
-export const drawMeasureWidget = async (
+export async function drawMeasureWidget(
 	parentEl: HTMLElement,
 	measureId: string,
 	options: Record<string, unknown> = {},
-) => {
+) {
 	// Get readings for the last 7 days in local time.
 	const since = startOfDay(null, -7, true);
 	const data = await fetchMeasureReadings(measureId, { since });
+
+	// Deal with no data.
+	if (data.length === 0) {
+		return drawMeasureWidgetNoData(parentEl, measureId);
+	}
 
 	// Clear the GUI deck.
 	parentEl.replaceChildren();
@@ -34,17 +40,6 @@ export const drawMeasureWidget = async (
 		series1.min = parseFloat(<string>options.riverDataWidgetMinValue);
 	}
 
-	// Deal with no data.
-	if (data.length === 0) {
-		const minTime = since.valueOf() / 1000;
-		const maxTime = minTime + 86400 * 7;
-		const chartOptions = { minTime, maxTime };
-
-		const chart = new Chart(parentEl, [series1], chartOptions);
-		chart.render();
-		return;
-	}
-
 	const minTime = startOfDay(new Date(data[0][0] * 1000)).valueOf() / 1000;
 	const maxTime =
 		startOfDay(new Date(data[data.length - 1][0] * 1000), 1).valueOf() / 1000;
@@ -56,7 +51,75 @@ export const drawMeasureWidget = async (
 
 	const chart = new Chart(parentEl, [series1], chartOptions);
 	chart.render();
-};
+}
+
+export async function drawMeasureWidgetNoData(
+	parentEl: HTMLElement,
+	measureId: string,
+) {
+	const styles = {
+		'font-family': FONT_STACK,
+		'font-size': '0.875rem',
+		margin: 'auto',
+		'max-width': '150vh',
+		padding: '0.25rem',
+	};
+
+	const el = createElement('div', {}, styles);
+	parentEl.replaceChildren(el);
+
+	try {
+		const { data, response } = await fetchMeasure(measureId);
+
+		if (!response) throw new Error();
+
+		if (response.ok) {
+			const measure = data.items;
+			el.append(
+				createElement(
+					'p',
+					{},
+					{},
+					`No recent data for measure <code>${measureId}</code>.`,
+				),
+			);
+			el.append(
+				createElement(
+					'p',
+					{},
+					{},
+					`The latest reading for ${measure.label} was
+${measure.latestReading.value.toString()}
+on ${fullDateTimeFormatter.format(new Date(measure.latestReading.dateTime))}.`,
+				),
+			);
+			return;
+		}
+
+		if (response.status === 404) {
+			el.append(
+				createElement(
+					'p',
+					{},
+					{},
+					`Error: measure <code>${measureId}</code> does not exist.`,
+				),
+			);
+			return;
+		}
+		// eslint-disable-next-line no-unused-vars just display a message
+	} catch (_) {
+		el.append(
+			createElement(
+				'p',
+				{},
+				{},
+				`Error: no response for measure <code>${measureId}</code>.`,
+			),
+		);
+		return;
+	}
+}
 
 /**
  * Load a widget specified by a DOM element.

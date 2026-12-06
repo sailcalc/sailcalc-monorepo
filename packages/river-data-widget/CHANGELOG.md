@@ -1,6 +1,6 @@
 # Changelog
 
-## [2.0.0] 2026-12-04
+## [2.0.0] 2026-12-06
 
 ### Changed
 
@@ -8,7 +8,7 @@
 
 ### Added
 
-- **Breaking:** autoload entry point is now ESM only at `dist/autoload.mjs`.
+- show informative message in the case of no data
 
 ## [1.2.1] 2024-01-15
 

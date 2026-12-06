@@ -22,7 +22,7 @@ export const apiFetch = async (
 		? `${baseUrl}${path}?${queryString}`
 		: `${baseUrl}${path}`;
 	const response = await fetch(uri);
-	return { data: await response.json(), response };
+	return { data: response.ok ? await response.json() : {}, response };
 };
 
 /**

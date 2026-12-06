@@ -1,8 +1,18 @@
 import { FloodMonitoringApiError } from './error.js';
+import { apiFetch, type ApiResponse } from './api.js';
 
-export { parseMeasureId };
+export interface MeasureDTO {
+	/** id as a URL. */
+	'@id': string;
+	/** Measure name. */
+	label: string;
+	latestReading: {
+		dateTime: string;
+		value: number | string | number[];
+	};
+}
 
-const parseMeasureId = (measureId: string) => {
+export function parseMeasureId(measureId: string) {
 	// ............base/ stat-paramet-qualifi- type  -interva-unit
 	const regExp = /(.*)-([^-]*)-([^-]*)-([^-]*)-([^-]*)-([^-]*)$/;
 	const matches = measureId.match(regExp);
@@ -23,7 +33,7 @@ const parseMeasureId = (measureId: string) => {
 		unit,
 		qualifiedParameter,
 	};
-};
+}
 
 const measureTranslations: Record<string, Record<string, string>> = {
 	unit: {
@@ -35,9 +45,9 @@ const measureTranslations: Record<string, Record<string, string>> = {
 		'level-stage': 'level',
 		'level-downstage': 'downstream level',
 	},
-};
+} as const;
 
-export const translateMeasureProperties = (measure: Record<string, string>) => {
+export function translateMeasureProperties(measure: Record<string, string>) {
 	const translated: Record<string, string> = {};
 	for (const prop in measure) {
 		const value = measure[prop];
@@ -48,4 +58,8 @@ export const translateMeasureProperties = (measure: Record<string, string>) => {
 		}
 	}
 	return translated;
-};
+}
+
+export async function fetchMeasure(id: string) {
+	return (await apiFetch(`/id/measures/${id}`)) as ApiResponse<MeasureDTO>;
+}
